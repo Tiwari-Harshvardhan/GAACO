@@ -49,7 +49,7 @@ except Exception:
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "app", "dist")
+DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend", "dist")
 SERVE = os.path.join(HERE, "serve_app.py")
 
 FACILITY = "metro_ashburn"      # its metro is offerable, so the CTA is the button and not the refusal
@@ -472,7 +472,7 @@ def main():
     print("=" * 78)
 
     if not os.path.isdir(DIST) or not os.path.exists(os.path.join(DIST, "index.html")):
-        print("   [skip] no build at AGENTIC-ARBITER/app/dist. Run `npx vite build` in app/.")
+        print("   [skip] no build at AGENTIC-ARBITER/frontend/dist. Run `npx vite build` in frontend/.")
         return 3
     if not CH:
         print("   [skip] no Chrome found, so the flow cannot be driven.")
@@ -495,7 +495,7 @@ def main():
         except OSError:
             pass
         return 3
-    print("   serving app/dist on port %d, load held %d s" % (port, HOLD))
+    print("   serving frontend/dist on port %d, load held %d s" % (port, HOLD))
 
     # 🔴 ?motion=off DISABLES THE CINEMATIC INTRO, and this check needs it off for a concrete
     # reason rather than a general one: step 1 finds "Configure this plant" and CLICKS it, and the
@@ -503,7 +503,7 @@ def main():
     # the whole flow stalls at step 1 -- the same failure shape as the stopLive ReferenceError.
     #
     # The flag is not a test-only escape hatch. It is one of the two kill switches the product ships
-    # (app/src/intro/flags.ts), so what runs here is a configuration a judge can also select, not a
+    # (frontend/src/intro/flags.ts), so what runs here is a configuration a judge can also select, not a
     # special build. With it off, IntroLayer returns null and the page is byte-for-byte the product
     # this file was written against.
     #

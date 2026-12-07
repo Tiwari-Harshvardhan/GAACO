@@ -22,7 +22,7 @@ whose motion was framer-motion SPRING physics and whose counter did `toFixed(0)`
 time-dependent, and that rounding would have turned 10.7 % into "11 %". Both were reimplemented; this
 is the measurement that says the reimplementation actually worked.
 
-Needs: `npm run build` in AGENTIC-ARBITER/app. It starts and stops its own server.
+Needs: `npm run build` in AGENTIC-ARBITER/frontend. It starts and stops its own server.
 Exit 0 identical, 1 differs, 3 could not run.
 """
 import io
@@ -210,9 +210,9 @@ def main():
     if not browser:
         print("   no Chrome/Edge found, so this check cannot run")
         return 3
-    dist = os.path.join(ROOT, "AGENTIC-ARBITER", "app", "dist", "index.html")
+    dist = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend", "dist", "index.html")
     if not os.path.exists(dist):
-        print("   no build to check. Run `npm run build` in AGENTIC-ARBITER/app first.")
+        print("   no build to check. Run `npm run build` in AGENTIC-ARBITER/frontend first.")
         return 3
     global PORT
     srv = None
@@ -250,6 +250,15 @@ def main():
     io.open(probe_file, "w", encoding="utf-8", newline="").write(
         src.replace("</body>", PROBE + "</body>"))
     try:
+        landing_url = "http://127.0.0.1:%d/" % PORT
+        app_url = landing_url + "app/"
+        with urllib.request.urlopen(landing_url, timeout=5) as response:
+            if response.geturl() != app_url:
+                print("   [FAIL] / resolves to %s, expected the React landing page at /app/"
+                      % response.geturl())
+                return 1
+        print("   [ok]   / redirects to the React landing page at /app/")
+
         global URL
         # ?motion=off for a reason specific to THIS check: it renders twice from a FRESH PROFILE
         # each time, so localStorage and sessionStorage are empty on both runs and the enter gate

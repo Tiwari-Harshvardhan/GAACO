@@ -29,7 +29,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "app", "dist")
+DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend", "dist")
 CH = None
 for c in (r"C:\Program Files\Google\Chrome\Application\chrome.exe",
           r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",

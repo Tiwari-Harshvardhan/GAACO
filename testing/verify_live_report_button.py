@@ -109,11 +109,11 @@ def main():
     eng = io.open(os.path.join(AA, "results", "engine.mjs"), encoding="utf-8",
                   newline="").read()
     ck("api/live/report/" in eng, "the lifted engine carries the report route")
-    mk = os.path.join(AA, "app", "src", "generated", "engine-markup.ts")
+    mk = os.path.join(AA, "frontend", "src", "generated", "engine-markup.ts")
     ck("livereport" in io.open(mk, encoding="utf-8", newline="").read(),
        "the lifted markup carries the element, so the React app has it too")
 
-    console = io.open(os.path.join(AA, "app", "src", "components", "AgentConsole.tsx"),
+    console = io.open(os.path.join(AA, "frontend", "src", "components", "AgentConsole.tsx"),
                       encoding="utf-8", newline="").read()
     ck("function liveDone()" in console,
        "the console has a live-specific completion signal")

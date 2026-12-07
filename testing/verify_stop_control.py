@@ -266,11 +266,11 @@ def main():
     ck("function stopLive" in eng, "and the handler itself is DEFINED there, not just referenced")
     ck(re.search(r"export\s*\{[^}]*\bstopLive\b", eng, re.S) is not None,
        "and it is exported, so the React bundle can reach it")
-    mk = os.path.join(ROOT, "AGENTIC-ARBITER", "app", "src", "generated", "engine-markup.ts")
+    mk = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend", "src", "generated", "engine-markup.ts")
     if os.path.exists(mk):
         mkt = io.open(mk, encoding="utf-8", newline="").read()
         ck("livestop" in mkt, "the lifted markup carries the button")
-    css = os.path.join(ROOT, "AGENTIC-ARBITER", "app", "src", "generated", "engine.css")
+    css = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend", "src", "generated", "engine.css")
     if os.path.exists(css):
         ck(".btn-stop" in io.open(css, encoding="utf-8", newline="").read(),
            "the lifted CSS carries the red class")

@@ -20,7 +20,7 @@ import tempfile
 import time
 
 ROOT = r"D:\FGHackathon"
-DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "app", "dist")
+DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend", "dist")
 OUT = os.path.dirname(os.path.abspath(__file__))
 CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 

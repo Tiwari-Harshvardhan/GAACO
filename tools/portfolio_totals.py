@@ -36,7 +36,7 @@ on only 98 distinct airport stations and a station shared by three sites is coun
 `weather_hours_distinct` sums each of the 98 stations ONCE: 4,232,006 hours of recorded weather. That
 is the smaller and the unimpeachable one, so it is the one the landing card states.
 
-THE DERIVATION MIRRORS `app/src/lib/headline.ts:headlineFigures` line for line, deliberately: if the
+THE DERIVATION MIRRORS `frontend/src/lib/headline.ts:headlineFigures` line for line, deliberately: if the
 two ever disagree the card would contradict the tile a reader clicks into. `run_all.py` regenerates
 this file, so the totals cannot outlive the artefacts they were summed from.
 
@@ -226,7 +226,7 @@ def main():
                        "runtimes and the scored hours), its own money.json supplies the 16 swept "
                        "usd_per_mw_it_per_year cells at the shipped 3 h notice, and its own "
                        "footprint_m2 is turned into an MW range by sites.json's two published power "
-                       "densities. Identical arithmetic to app/src/lib/headline.ts:headlineFigures.",
+                       "densities. Identical arithmetic to frontend/src/lib/headline.ts:headlineFigures.",
         "_modelled": "The IT load per site is inferred from measured roof area by published power "
                      "densities, and the tariff and chiller efficiency are swept over 16 published "
                      "combinations rather than known. The dollar range is that sweep, not a "

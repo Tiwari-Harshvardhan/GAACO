@@ -11,8 +11,8 @@
 # 138 MB of build-time dependencies. The React app is already built: its output ships as
 # AGENTIC-ARBITER/demo/app/, which is tracked, and that is what the server serves at /app/.
 node_modules
-AGENTIC-ARBITER/app/node_modules
-AGENTIC-ARBITER/app/dist
+AGENTIC-ARBITER/frontend/node_modules
+AGENTIC-ARBITER/frontend/dist
 
 # 🔴 THE KEY. Belt and braces: .env is already gitignored so it is not in a git clone, but a LOCAL
 # `docker build` runs against the working tree, where it does exist. Excluded explicitly so the key

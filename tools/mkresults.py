@@ -333,7 +333,7 @@ HDR = '''/* AGENTIC-ARBITER -- THE ENGINE, lifted byte for byte out of demo/inde
  * testing/verify_results_matches_page.py, which run_all.py runs as a step: every function below must
  * be character-for-character identical to the copy still inline in the page.
  *
- * WHY THIS FILE EXISTS. The React rebuild in app/ had only the pick screen, so "Configure the plant"
+ * WHY THIS FILE EXISTS. The React rebuild in frontend/ had only the pick screen, so "Configure the plant"
  * led out of the new UI into the old page, and the results stage -- 18 cards, the decision tape, the
  * plume field, the conformal panels, the money sweep, and the live agent -- was not in the new UI at
  * all. This is that machinery, importable.

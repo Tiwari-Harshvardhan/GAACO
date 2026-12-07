@@ -90,7 +90,7 @@ export function IntroLayer() {
        * 🔴 THE LAUNCH SEQUENCE OWNS THE NEXT FEW SECONDS, AND IT REPLACED A 640 ms TIMER.
        *
        * This used to be: start the audio, start the hero entrance, and unmount the gate after
-       * FADE_MS. The user's brief made it a timed cinematic instead: "Clicking Initialize Arbiter
+       * FADE_MS. The user's brief made it a timed cinematic instead: "Clicking Initialize GAACO
        * starts a timed cinematic sequence. The screen does not change immediately, it holds on the
        * globe while a voiceover plays, then transitions."
        *

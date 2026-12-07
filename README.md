@@ -1,4 +1,4 @@
-# AGENTIC-ARBITER
+# GAACO: Grid Aware Ambient Cooling Orchestrator
 
 **An agent that decides, hour by hour, whether a data centre can switch its mechanical chillers off
 and cool with outside air, and that grades its own accuracy against reality before it says yes.**
@@ -34,7 +34,7 @@ that gain goes with it.
 cd AGENTIC-ARBITER/src && python run_all.py
 
 # 2. See it. Replay mode, no key needed, works offline.
-cd AGENTIC-ARBITER/demo && python -m http.server 8000     # then open http://localhost:8000
+cd AGENTIC-ARBITER && python testing/serve_app.py 8000     # then open http://127.0.0.1:8000
 ```
 
 Replay is not a weaker claim than a live call. Every panel is computed from saved FortyGuard
@@ -114,7 +114,7 @@ only one: **`serve_live.py` has no authentication**, deliberately, so a judge ne
 |---|---|
 | [`AGENTIC-ARBITER/src/`](AGENTIC-ARBITER/src/) | The agent. 24 modules, including the Warp plume solver and `audit.py` |
 | [`AGENTIC-ARBITER/demo/`](AGENTIC-ARBITER/demo/) | What ships: one HTML file with no build step, its JSON artefacts, and the built React app at `demo/app/` |
-| [`AGENTIC-ARBITER/app/`](AGENTIC-ARBITER/app/) | The React source for that app |
+| [`AGENTIC-ARBITER/frontend/`](AGENTIC-ARBITER/frontend/) | The React source for that app |
 | [`testing/`](testing/) | Every experiment, including the ones that failed |
 | [`money-sources.md`](money-sources.md) | Every price and efficiency figure, with its document and page |
 

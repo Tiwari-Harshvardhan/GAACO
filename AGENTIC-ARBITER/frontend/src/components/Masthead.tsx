@@ -40,8 +40,11 @@ export function Masthead({
       <p className="label mb-2" data-aa-hero="eyebrow">Free-cooling decisions, hour by hour</p>
 
       <h1 className="display text-[clamp(30px,5.2vw,54px)]" data-aa-hero="headline">
-        AGENTIC<span className="text-ink-2">·</span>ARBITER
+        GAACO
       </h1>
+      <p className="mt-1 max-w-[42ch] text-[13px] leading-snug text-ink-2">
+        Grid Aware Ambient Cooling Orchestrator
+      </p>
 
       {/* 🔴 aa-mast-prose: THE FOUR OPENING PARAGRAPHS BELONG TO THE FIRST SCREEN ONLY.
           The user's instruction was explicit: these blocks stay on "pick a site", the first page a

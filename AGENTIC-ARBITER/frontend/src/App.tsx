@@ -272,7 +272,7 @@ export function App() {
           directly below, so announcing the logo would just repeat it. */}
       <div className="aa-banner">
         {/* 🔴 "POWERED BY" IS NOT DECORATION, IT IS DISAMBIGUATION. A bare FortyGuard wordmark at the
-            top of a product called AGENTIC-ARBITER reads as though FortyGuard built this, which is
+            top of a product called GAACO reads as though FortyGuard built this, which is
             not true and is not a claim to leave ambiguous in front of a judge. The relationship is
             real and specific: FortyGuard supplies the 2 m forecast field that the whole decision
             depends on, which the masthead states directly. So the mark is labelled.

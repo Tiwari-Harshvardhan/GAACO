@@ -17,7 +17,7 @@ measure.
 WHAT IT GUARDS, and all three were live faults on 2026-08-30:
   1. THE MARKER PAIR. `hasSeenSplash` and `aa-intro-audio-played` both live in sessionStorage and
      describe one fact between them. When only the first was cleared on load, a refresh brought the
-     gate back and `playVoice()` returned 0 on its first line: the reader clicked Initialize Arbiter
+     gate back and `playVoice()` returned 0 on its first line: the reader clicked Initialize GAACO
      and got 6.9 s of silence. So this drives a RELOAD and requires sound on the second load too.
   2. THE PER-ELEMENT UNLOCK. Chrome's transient activation lasts 5 s and the media unlock is per
      element. The whoosh fires at +5.9 s, derived from the crossfade landing on its low pad, so it
@@ -47,7 +47,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from cdp import Chrome, free_port                                    # noqa: E402
 
-DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "app", "dist")
+DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend", "dist")
 STRICT = ["--autoplay-policy=user-gesture-required"]
 PASS, FAIL = [], []
 
@@ -126,7 +126,7 @@ WANT = ('voiceover.mp3', 'intro-swell.mp3', 'transition-whoosh.mp3')
 
 
 def drive(c):
-    """Press Initialize Arbiter with a REAL pointer and let the whole sequence run."""
+    """Press Initialize GAACO with a REAL pointer and let the whole sequence run."""
     if not c.poll("(function(){var b=document.querySelector('.shiny-cta');"
                   "return b && !b.disabled ? 1 : 0;})()", timeout=30, ):
         return None
@@ -196,7 +196,7 @@ def report(res, label):
 
 def main():
     if not os.path.isdir(DIST):
-        print("   [skip] no build at AGENTIC-ARBITER/app/dist")
+        print("   [skip] no build at AGENTIC-ARBITER/frontend/dist")
         return 3
     port = free_port()
     srv = subprocess.Popen([sys.executable, os.path.join(HERE, "serve_app.py"), str(port)],

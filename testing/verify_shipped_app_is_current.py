@@ -3,17 +3,17 @@ r"""The bundle that ships must have been built from the source that is committed
 
 🔴 THE FAILURE THIS CATCHES IS SILENT, WHICH IS WHY IT NEEDS A GATE. The deployed site serves
 AGENTIC-ARBITER/demo/app/, the built bundle, which is committed. The source is
-AGENTIC-ARBITER/app/, and the Dockerfile installs Python dependencies and nothing else: there is no
+AGENTIC-ARBITER/frontend/, and the Dockerfile installs Python dependencies and nothing else: there is no
 Node in the image, so it cannot build the app.
 
-So edit app/src, commit, push. Render rebuilds faithfully, deploys the bundle it already had, reports
+So edit frontend/src, commit, push. Render rebuilds faithfully, deploys the bundle it already had, reports
 SUCCESS, and nothing a visitor sees has changed. Every light is green and the change is invisible.
 No other check in this repository would notice: audit.py reads the single-file page, the byte-identity
 verifiers compare the engine against the page, and the flow check drives whatever bundle happens to be
 on disk.
 
 HOW IT WORKS. tools/build_app.py records a SHA-256 over every input that can change the bundle
-(app/src, index.html, package.json, package-lock.json, vite.config.ts, the tsconfigs) into
+(frontend/src, index.html, package.json, package-lock.json, vite.config.ts, the tsconfigs) into
 demo/app/_source.json. This recomputes that hash from the working tree and compares. A mismatch means
 the source moved after the last build.
 
@@ -36,7 +36,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP = os.path.join(ROOT, "AGENTIC-ARBITER", "app")
+APP = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend")
 SHIP = os.path.join(ROOT, "AGENTIC-ARBITER", "demo", "app")
 STAMP = os.path.join(SHIP, "_source.json")
 
@@ -77,7 +77,7 @@ def source_hash():
 
 
 print("=" * 78)
-print("demo/app/ vs AGENTIC-ARBITER/app/: is the shipped bundle built from the committed source?")
+print("demo/app/ vs AGENTIC-ARBITER/frontend/: is the shipped bundle built from the committed source?")
 print("=" * 78)
 
 if not os.path.isfile(os.path.join(SHIP, "index.html")):

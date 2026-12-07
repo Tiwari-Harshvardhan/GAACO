@@ -5,8 +5,8 @@ WHY THIS EXISTS RATHER THAN `vite preview`.
 
   1. THE ARTEFACTS LIVE ELSEWHERE. The app fetches `sites.json`, `unified_sites.json` and the rest by
      relative path, and those are 695 MB across 3,304 files in AGENTIC-ARBITER/demo/. They are not
-     copied into the bundle (see app/vite.config.ts for why), so something has to serve both trees at
-     one origin. This does: app/dist first, then demo/.
+     copied into the bundle (see frontend/vite.config.ts for why), so something has to serve both
+     trees at one origin. This does: the fresh build first, then the shipped bundle and demo/.
 
   2. 🔴 A HEADLESS SCREENSHOT FIRES AT THE LOAD EVENT, WHICH IS ALWAYS TOO EARLY FOR THIS MAP.
      `--virtual-time-budget` does not fix it and makes it worse: a GeoJSON source builds its tiles in
@@ -19,6 +19,7 @@ WHY THIS EXISTS RATHER THAN `vite preview`.
      slowserve harness the single-file page uses.
 
 Run:  python testing/serve_app.py [port] [--hold SECONDS]
+Open `/` for the React landing page. The older single-file demo remains at `/index.html`.
 """
 import os
 import sys
@@ -27,8 +28,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "app", "dist")
+DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend", "dist")
 DEMO = os.path.join(ROOT, "AGENTIC-ARBITER", "demo")
+SHIPPED = os.path.join(DEMO, "app")
+BUNDLE = DIST if os.path.isfile(os.path.join(DIST, "index.html")) else SHIPPED
 
 TYPES = {
     ".html": "text/html; charset=utf-8",
@@ -64,6 +67,15 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
 
+        if path in ("", "/"):
+            query = self.path.partition("?")[2]
+            self.send_response(302)
+            self.send_header("Location", "/app/" + (("?" + query) if query else ""))
+            self.send_header("Content-Length", "0")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            return
+
         if path.startswith("/__hold.js"):
             # The whole point: block here, with the response still owed, so `load` cannot fire.
             time.sleep(HOLD_S)
@@ -76,8 +88,10 @@ class H(BaseHTTPRequestHandler):
         # `demo/app/`, so the existing single-file page sits one level up at `../index.html`. Serving
         # the app at the ROOT here instead would make that link resolve to the app itself, and the
         # "Configure this plant" button would loop back to the screen it was pressed on.
-        #   this harness : /  = demo/index.html      /app/ = the built app
-        #   production   : demo/index.html           demo/app/index.html
+        #   this harness : /  -> /app/               /index.html = demo page
+        #                  /app/ = the built app
+        #   production   : / -> /app/                /index.html = demo/index.html
+        #                  /app/ = demo/app/index.html
         #   vite dev     : /  = the app, and /index.html falls through to demo/index.html
         # In all three, `../index.html` from the app reaches the page that owns configure and results.
         # An /app/ path tries the bundle first and then demo/, because the app's own assets and the
@@ -95,7 +109,7 @@ class H(BaseHTTPRequestHandler):
         # it there too, or this harness goes back to certifying a server nobody runs.
         if rel == "app" or rel.startswith("app/"):
             sub = rel[4:] or "index.html"
-            bases = [(DIST, sub), (DEMO, sub)]
+            bases = [(BUNDLE, sub), (DEMO, sub)]
         else:
             bases = [(DEMO, rel)]
 
@@ -116,7 +130,7 @@ class H(BaseHTTPRequestHandler):
 
         # The app has one entry. Only paths under /app/ fall back to it, so an unknown artefact name
         # still 404s honestly instead of silently returning HTML.
-        idx = os.path.join(DIST, "index.html")
+        idx = os.path.join(BUNDLE, "index.html")
         if (rel == "app" or rel.startswith("app/")) and os.path.isfile(idx)                 and "." not in os.path.basename(rel):
             body = open(idx, "rb").read()
             if HOLD_S > 0 and HOLD_TAG not in body:
@@ -137,11 +151,12 @@ def main():
     if "--hold" in args:
         i = args.index("--hold")
         HOLD_S = float(args[i + 1]) if len(args) > i + 1 else 14.0
-    if not os.path.isdir(DIST):
-        print("   no build to serve. Run `npm run build` in AGENTIC-ARBITER/app first.")
+    if not os.path.isfile(os.path.join(BUNDLE, "index.html")):
+        print("   no React bundle to serve. Run `python tools/build_app.py` from the repository root.")
         return 3
-    print("http://127.0.0.1:%d/      the single-file page (demo/)" % port)
-    print("http://127.0.0.1:%d/app/  the React app (app/dist)   hold %.0f s"
+    print("http://127.0.0.1:%d/      the React landing page" % port)
+    print("http://127.0.0.1:%d/index.html  the single-file demo" % port)
+    print("http://127.0.0.1:%d/app/  the React app   hold %.0f s"
           % (port, HOLD_S))
     sys.stdout.flush()
     ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()

@@ -127,7 +127,7 @@ const VOICE = {
  *
  * The voiceover used to play on ARRIVAL, underneath this hero entrance, which is why there are two
  * beat maps and why one of them is laid against the narration's three sentences. On 2026-08-29 the
- * user moved the voiceover to the CLICK of "Initialize Arbiter" and made it the opening of a timed
+ * user moved the voiceover to the CLICK of "Initialize GAACO" and made it the opening of a timed
  * cinematic sequence (`intro/launch.ts`). By the time this entrance runs, the gate has swept away and
  * the voiceover has finished, so there is nothing left to sync to and `IntroLayer` always asks for the
  * SILENT map.

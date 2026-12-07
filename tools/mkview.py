@@ -35,7 +35,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AA = os.path.join(ROOT, "AGENTIC-ARBITER")
 DEMO = os.path.join(AA, "demo")
-APPGEN = os.path.join(AA, "app", "src", "generated")
+APPGEN = os.path.join(AA, "frontend", "src", "generated")
 os.makedirs(APPGEN, exist_ok=True)
 
 page = io.open(os.path.join(DEMO, "index.html"), encoding="utf-8", newline="").read()
@@ -215,13 +215,13 @@ io.open(os.path.join(APPGEN, "engine-markup.json"), "w", encoding="utf-8", newli
     json.dumps(man, indent=2, sort_keys=True) + "\n")
 
 print()
-print("app/src/generated/engine-markup.ts   %.1f KB, %d sections, %d unique ids"
+print("frontend/src/generated/engine-markup.ts   %.1f KB, %d sections, %d unique ids"
       % (len(html) / 1024.0, len(kept), len(set(ids))))
 CLS = re.compile("[.]([a-z][a-z0-9-]{1,24})" + chr(92) + "b")
 # chr(92)+"b" rather than a written escape: the previous version of this very line was
 # edited through a shell and  arrived as a literal BACKSPACE character, so the regex
 # matched nothing and reported 0 classes in a 96 KB stylesheet. Trap 5.4, ninth time.
-print("app/src/generated/engine.css         %.1f KB, %d classes, %d url() references"
+print("frontend/src/generated/engine.css         %.1f KB, %d classes, %d url() references"
       % (len(css) / 1024.0, len(set(CLS.findall(css))), len(re.findall("url" + chr(92) + "(", css))))
 print("sections in page order:")
 for i in range(0, len(kept), 4):

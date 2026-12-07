@@ -30,7 +30,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from cdp import Chrome, free_port                                    # noqa: E402
 
-DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "app", "dist")
+DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend", "dist")
 DEMO = os.path.join(ROOT, "AGENTIC-ARBITER", "demo")
 PASS, FAIL = [], []
 
@@ -130,7 +130,7 @@ def moving(c, label):
 
 def main():
     if not os.path.isdir(DIST):
-        print("   [skip] no build at AGENTIC-ARBITER/app/dist")
+        print("   [skip] no build at AGENTIC-ARBITER/frontend/dist")
         return 3
     with io.open(os.path.join(DEMO, "portfolio.json"), encoding="utf-8") as f:
         pf = json.load(f)

@@ -36,7 +36,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from cdp import Chrome, free_port                                    # noqa: E402
 
-DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "app", "dist")
+DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend", "dist")
 
 PASS = []
 FAIL = []
@@ -460,7 +460,7 @@ def run_theme(port, theme, shots):
 
 def main():
     if not os.path.isdir(DIST):
-        print("   [skip] no build at AGENTIC-ARBITER/app/dist. Run python tools/build_app.py")
+        print("   [skip] no build at AGENTIC-ARBITER/frontend/dist. Run python tools/build_app.py")
         return 3
 
     port = free_port()

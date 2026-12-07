@@ -111,7 +111,7 @@ export function IntroGate({
   /* 🔴 THE NARRATION USED TO BE ATTEMPTED HERE, ON MOUNT, WITH A FIRST-INTERACTION FALLBACK.
      It is gone, and that reverses an earlier instruction of the user's ("The MP3 voice narration must
      play automatically, triggering on the first user interaction if blocked by browser autoplay
-     policies"). The current brief moves it: "On click of Initialize Arbiter: ... voiceover.mp3
+     policies"). The current brief moves it: "On click of Initialize GAACO: ... voiceover.mp3
      starts." That is strictly better as well as newer, because a click IS the user gesture browsers
      require, so the whole autoplay-refusal fallback becomes unnecessary rather than merely unused.
      `intro/launch.ts` owns it now. */
@@ -206,7 +206,7 @@ export function IntroGate({
       className={'aa-gate aa-splash' + (leaving ? ' is-leaving' : '')}
       role="dialog"
       aria-modal="true"
-      aria-labelledby="aa-gate-title"
+      aria-labelledby="aa-gate-title aa-gate-expansion"
     >
       {/* 🔴 THE GLOBE IS RENDERED ON NARROW SCREENS TOO NOW, and that is a change of position worth
           stating. The old cobe globe was withheld under 768px and the CSS hid it as well. The brief
@@ -222,12 +222,15 @@ export function IntroGate({
         <p className="aa-gate-eyebrow">Free-cooling decisions, hour by hour</p>
 
         <h1 id="aa-gate-title" className="aa-gate-title">
-          AGENTIC<span className="aa-gate-dot">·</span>ARBITER
+          GAACO
         </h1>
 
+        <p id="aa-gate-expansion" className="aa-gate-name">
+          Grid Aware Ambient Cooling Orchestrator
+        </p>
+
         <p className="aa-gate-sub">
-          An agent that decides, hour by hour, when outside air can cool a data centre, and refuses
-          the hours it cannot stand behind.
+          Hourly cooling decisions, with safety margins measured from real outcomes.
         </p>
 
         <div className="aa-gate-actions">
@@ -235,7 +238,7 @@ export function IntroGate({
             /* 🔴 `wantsAudio`, NOT `flags.audio`, BECAUSE THE READER MAY HAVE CHANGED IT SINCE MOUNT.
                `flags` is resolved once when IntroLayer mounts. The corner mute toggle writes a new
                choice and lives outside this component, so a reader who turns the sound back on and
-               then presses Initialize Arbiter would otherwise start a run that had already decided to
+               then presses Initialize GAACO would otherwise start a run that had already decided to
                be silent. The live value is passed in. */
             onClick={() => go(wantsAudio)}
             className={'aa-splash-cta' + (committed ? ' is-committed' : '')}
@@ -243,16 +246,16 @@ export function IntroGate({
                being turned away by the ref guard alone. Belt and braces, and the disabled state is
                also what makes the commitment visible to a screen reader. */
             disabled={committed || leaving || !armed}
-            aria-label="Initialize Arbiter and open the site map"
+            aria-label="Initialize GAACO and open the site map"
           >
             {/* The label collapses to a working state on commit, which is the brief's "dim or collapse
                 the label". `aria-live` so the change is announced rather than only seen. */}
-            <span aria-live="polite">{committed ? 'Initializing' : 'Initialize Arbiter'}</span>
+            <span aria-live="polite">{committed ? 'Initializing' : 'Initialize GAACO'}</span>
           </ShinyButton>
         </div>
 
         {/* POWERED BY, with the mark. Labelled, for the reason App.tsx's banner records: a bare
-            FortyGuard wordmark on a product called AGENTIC-ARBITER reads as though FortyGuard built
+            FortyGuard wordmark on a product called GAACO reads as though FortyGuard built
             it, which is not true. */}
         <div className="aa-gate-brand">
           <span className="aa-gate-by">Powered by</span>

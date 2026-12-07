@@ -24,7 +24,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from cdp import Chrome, free_port                                    # noqa: E402
 
-DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "app", "dist")
+DIST = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend", "dist")
 DEMO = os.path.join(ROOT, "AGENTIC-ARBITER", "demo")
 PASS, FAIL = [], []
 
@@ -61,7 +61,7 @@ def drive_to_results(c):
 
 def main():
     if not os.path.isdir(DIST):
-        print("   [skip] no build at AGENTIC-ARBITER/app/dist")
+        print("   [skip] no build at AGENTIC-ARBITER/frontend/dist")
         return 3
 
     # ---------------------------------------------------------- the artefact, read first

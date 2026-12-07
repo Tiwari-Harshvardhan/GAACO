@@ -2,7 +2,7 @@
  *
  * 🔴 WHY THE BLUE ARRIVES AS NEW TOKENS RATHER THAN BY REPOINTING THE OLD ONES.
  * testing/verify_palette.py holds a canonical 20-token palette and asserts that
- * app/src/index.css declares the SAME VALUES as demo/index.html for every one of them. So recolouring
+ * frontend/src/index.css declares the SAME VALUES as demo/index.html for every one of them. So recolouring
  * `--surface-1`, `--series-1` or `--border` in the app alone does not make the app blue, it makes the
  * check fail, because the app would then be claiming a palette the page was never measured on.
  *

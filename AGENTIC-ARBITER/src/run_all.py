@@ -259,7 +259,7 @@ STEPS = [
     # lands on each screen.
     # 🔴 THE ONE FAILURE THAT WOULD BE COMPLETELY SILENT. The deployment serves demo/app/, the BUILT
     # bundle, which is committed. The Dockerfile installs Python dependencies and nothing else, so
-    # there is no Node in the image and it cannot build the app. Edit app/src, commit, push: Render
+    # there is no Node in the image and it cannot build the app. Edit frontend/src, commit, push: Render
     # rebuilds faithfully, deploys the bundle it already had, reports SUCCESS, and nothing a visitor
     # sees has changed. Every light green, the change invisible.
     # No other step here would notice. audit.py reads the single-file page, the byte-identity
@@ -280,7 +280,7 @@ STEPS = [
      {3: "no bundle in AGENTIC-ARBITER/demo/app. Build it with `python tools/build_app.py`."}),
     ("the new UI carries the whole product, pick to results, in a browser",
      [sys.executable, "verify_app_flow.py"], TESTING,
-     {3: "no build in AGENTIC-ARBITER/app/dist, or no browser. The single-file page remains "
+     {3: "no build in AGENTIC-ARBITER/frontend/dist, or no browser. The single-file page remains "
          "canonical, so this is not a failure of the pipeline."}),
     # THE STOP CONTROL IS A SPEND CONTROL, so what it is checked against is a CALL COUNT. The
     # vendor bills at submit and polls free, so pressing stop can only prevent a window that has
@@ -300,17 +300,17 @@ STEPS = [
     # contrast of every line on the gate in both palettes.
     ("the cinematic intro opens, unmounts, and never blocks the product",
      [sys.executable, "verify_intro.py"], TESTING,
-     {3: "no build in AGENTIC-ARBITER/app/dist, or no browser. The single-file page is unaffected."}),
+     {3: "no build in AGENTIC-ARBITER/frontend/dist, or no browser. The single-file page is unaffected."}),
     # 🔴 A SEPARATE STEP FROM verify_intro, AND ON A REAL CLOCK. The launch sequence is GSAP-driven and
     # runs for about seven seconds; GSAP does not advance under the virtual-time budget every other
     # browser check uses (05-TRAPS 5b.13), so the cues attached to its labels are never reached there.
     # This one removes the budget and lets serve_app.py --hold give the page real wall-clock seconds,
     # which is the only way to measure the whoosh, the push-in and the escape hatch's real timing.
     # It is therefore SLOW, about three minutes, and it costs nothing: no API calls, no writes outside
-    # app/dist.
+    # frontend/dist.
     ("the Initialize Arbiter cinematic holds, plays, crosses over, and can always be escaped",
      [sys.executable, "verify_launch.py"], TESTING,
-     {3: "no build in AGENTIC-ARBITER/app/dist, or no browser. The single-file page is unaffected."}),
+     {3: "no build in AGENTIC-ARBITER/frontend/dist, or no browser. The single-file page is unaffected."}),
     # THE THREE POINTER-AND-KEYBOARD CHECKS, added 2026-08-30. They are here rather than in a
     # scratch folder because each one guards a fault that shipped: a tooltip that painted under its
     # neighbour, a dropdown that was a dead clone of a wired control, and a revolving dot that never
@@ -338,7 +338,7 @@ STEPS = [
      [sys.executable, os.path.join(TESTING, "verify_audio_unlock.py")], ROOT),
     ("the React app renders the same numbers twice, from fresh profiles",
      [sys.executable, "verify_app_deterministic.py"], TESTING,
-     {3: "no build in AGENTIC-ARBITER/app/dist, or no browser. The app is a prototype and the "
+     {3: "no build in AGENTIC-ARBITER/frontend/dist, or no browser. The app is a prototype and the "
          "single-file page remains canonical, so this is not a failure of the pipeline."}),
 ]
 

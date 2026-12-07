@@ -3,7 +3,7 @@ r"""The React app's engine markup must still be the page's markup, and must sati
 
 TWO DIFFERENT QUESTIONS, and the second is the one that would otherwise bite silently.
 
-  1. IS IT STILL THE PAGE'S MARKUP? app/src/generated/engine-markup.ts holds 39 KB of the configure
+  1. IS IT STILL THE PAGE'S MARKUP? frontend/src/generated/engine-markup.ts holds 39 KB of the configure
      and results sections lifted verbatim, so that results/engine.mjs can find its 116 element ids
      without anyone retyping them. If the page's markup changes and this does not, the React app
      renders yesterday's panels. Recomputed from the page here, not trusted.
@@ -34,7 +34,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "AGENTIC-ARBITER", "demo", "index.html")
 ENG = os.path.join(ROOT, "AGENTIC-ARBITER", "results", "engine.mjs")
-GEN = os.path.join(ROOT, "AGENTIC-ARBITER", "app", "src", "generated")
+GEN = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend", "src", "generated")
 TS = os.path.join(GEN, "engine-markup.ts")
 MAN = os.path.join(GEN, "engine-markup.json")
 
@@ -52,7 +52,7 @@ def ck(ok, label, detail=""):
 
 
 print("=" * 78)
-print("app/src/generated/engine-markup.ts vs demo/index.html")
+print("frontend/src/generated/engine-markup.ts vs demo/index.html")
 print("=" * 78)
 
 for p in (PAGE, ENG, TS, MAN):

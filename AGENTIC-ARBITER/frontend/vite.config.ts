@@ -87,7 +87,7 @@ export default defineConfig({
      * So dev now forwards /api to serve_live.py. To see the live agent attached:
      *
      *     python AGENTIC-ARBITER/src/serve_live.py --allow-paid        # terminal 1, port 8000
-     *     cd AGENTIC-ARBITER/app && npm run dev                        # terminal 2, port 5173
+     *     cd AGENTIC-ARBITER/frontend && npm run dev                   # terminal 2, port 5173
      *
      * ⚠ `--allow-paid` IS WHAT ARMS SPENDING, and /api/health only reports live_available: true when
      * the server has it AND the key is present. Without the flag the health check answers, the app

@@ -96,7 +96,7 @@ const SWELL_GAIN = 0.3
 /** Once per DOCUMENT, and this is where that is remembered.
  *
  * ⚠ "PER SESSION" IS WHAT THIS USED TO MEAN AND IT IS NO LONGER TRUE. It is sessionStorage, so it
- * would survive a reload on its own; `app/index.html` clears it on every document load, in the same
+ * would survive a reload on its own; `frontend/index.html` clears it on every document load, in the same
  * breath as `hasSeenSplash`. The two describe one fact between them and they have to expire together:
  * when only `hasSeenSplash` was cleared, a refresh brought the gate back and this key stayed set, so
  * `playVoice()` returned 0 on its first line and the cinematic ran silent.
@@ -183,7 +183,7 @@ async function attempt(el: HTMLAudioElement): Promise<boolean> {
 
 /**
  * 🔴 EARN EVERY ELEMENT'S PLAYBACK PERMISSION INSIDE THE CLICK, BECAUSE ONE OF THEM CANNOT EARN IT
- * LATER. Called from the Initialize Arbiter handler, synchronously, before anything else.
+ * LATER. Called from the Initialize GAACO handler, synchronously, before anything else.
  *
  * Chrome's transient user activation lasts FIVE SECONDS, and the media unlock it grants is PER
  * ELEMENT and permanent once earned. The sequence fires the voiceover at +34 ms, which is inside the
@@ -282,7 +282,7 @@ function markPlayed(): void {
  * 🔴 AND IT MOVED FROM ARRIVAL TO THE CLICK, which reverses an earlier instruction of the user's.
  * The narration used to be attempted on mount, with a first-interaction fallback, because the brief
  * then said "The MP3 voice narration must play automatically". The current brief is explicit that it
- * starts "On click of Initialize Arbiter", which is also the gesture that makes playback legal
+ * starts "On click of Initialize GAACO", which is also the gesture that makes playback legal
  * without any fallback at all.
  *
  * Returns the number of milliseconds of VOICE that the element reports, or 0 if it is unknown. The

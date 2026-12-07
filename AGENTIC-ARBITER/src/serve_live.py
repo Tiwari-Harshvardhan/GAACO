@@ -485,7 +485,7 @@ class Handler(SimpleHTTPRequestHandler):
         WHY THE FIX IS HERE AND NOT IN THE ENGINE. The engine must stay byte-identical to the page:
         run_all.py step 30 asserts it character for character, and that identity is what makes the
         React rebuild safe to trust at all. Prefixing the fetches would break it. React's own code
-        already carries `ART = '../'` for the artefacts IT reads (app/src/lib/artefacts.ts); the
+        already carries `ART = '../'` for the artefacts IT reads (frontend/src/lib/artefacts.ts); the
         engine cannot, so the server closes the gap instead.
 
         THIS IS EXACTLY WHAT testing/serve_app.py ALREADY DID, and that is the whole reason the bug

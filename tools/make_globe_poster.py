@@ -39,7 +39,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC = os.path.join(ROOT, "AGENTIC-ARBITER", "demo", "textures", "earth_daymap.jpg")
-OUT = os.path.join(ROOT, "AGENTIC-ARBITER", "app", "src", "intro", "globePoster.ts")
+OUT = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend", "src", "intro", "globePoster.ts")
 
 # 🔴 128x64 IS A MEASURED COMPROMISE, NOT A ROUND NUMBER. At 64x32 the Mediterranean closes up and
 # Britain disappears; at 256x128 the data URI passes 16 KB, which is real weight in a module that

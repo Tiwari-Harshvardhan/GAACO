@@ -130,13 +130,11 @@ const FRAME = {
  *
  *      top of sphere    = 0.66 H - 0.45 H = 0.21 H     so about 20 % of H is clear above it
  *      bottom of sphere = 0.66 H + 0.45 H = 1.11 H     so it is cropped by 0.11 H
- *      left limb        = 0.72 W - 0.45 H              visible on any window wider than about 0.63 H
+ *      left limb        = at least 0.42 W, including the launch push-in
  *
- * ⚠ AND THE FOURTH ONE, "cropped by the viewport right edge", DEPENDS ON THE ASPECT RATIO. The right
- * edge is at 0.72 W + 0.45 H, so it is cropped only when 0.45 H > 0.28 W, i.e. when W < 1.61 H. At a
- * 1920 x 1020 window (container about 1902 x 924) that is W < 1486, so the sphere is NOT cropped on
- * the right there: it stops about 120 px short. It IS cropped on any window narrower than that. This
- * is stated rather than quietly fixed because the two numbers it follows from are both the user's.
+ * The right edge still depends on aspect ratio. At wide ratios the centre remains at 0.72 W; at
+ * taller ratios it shifts right only as far as needed to preserve the clear text lane, so the sphere
+ * is cropped further on the right rather than moving behind the copy.
  */
 
 /** Narrow: driven off the WIDTH instead, because 0.9 of a phone's height is wider than the phone. */
@@ -556,7 +554,11 @@ export function HeatGlobe({ reduced, narrow }: { reduced: boolean; narrow: boole
       const vh = Math.max(1, host.clientHeight)
 
       const D = narrow ? NARROW_FRAME.diameterOfW * vw : FRAME.diameterOfH * vh
-      const cx = (narrow ? NARROW_FRAME.centreOfW : FRAME.centreOfW) * vw
+      // Reserve the left copy lane even at the launch sequence's closest camera distance.
+      const maxDrawnRadius = D / (2 * (1 - DOLLY_RANGE))
+      const cx = narrow
+        ? NARROW_FRAME.centreOfW * vw
+        : Math.max(FRAME.centreOfW * vw, 0.42 * vw + maxDrawnRadius)
       const cy = (narrow ? NARROW_FRAME.centreOfH : FRAME.centreOfH) * vh
 
       /* THE CAMERA IS DERIVED FROM THE MEASURED HEIGHT, in three steps, each checkable:

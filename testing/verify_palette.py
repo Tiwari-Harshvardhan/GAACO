@@ -328,14 +328,14 @@ def main():
 
     # ---- THE REACT APP'S OWN COPY OF THE PALETTE ------------------------------------------------
     # 🔴 EVERY RATIO ABOVE IS MEASURED ON demo/index.html'S TOKENS, and the React app has its own
-    # declarations in app/src/index.css. So until now the app's contrast was INHERITED rather than
+    # declarations in frontend/src/index.css. So until now the app's contrast was INHERITED rather than
     # verified: "the tokens are the same" was a claim in a comment, and a hand-edit to one file would
     # have made the measurements above describe a palette the app no longer used.
     # This closes it the cheap way. Rather than re-measuring 34 pairs twice, it asserts the two
     # declarations AGREE. If they agree, every ratio proved above is proved for the app as well.
-    app_css = os.path.join(HERE, "..", "AGENTIC-ARBITER", "app", "src", "index.css")
+    app_css = os.path.join(HERE, "..", "AGENTIC-ARBITER", "frontend", "src", "index.css")
     if os.path.exists(app_css):
-        print("\n   ---- app/src/index.css declares the same palette ----")
+        print("\n   ---- frontend/src/index.css declares the same palette ----")
         app_themes = read_app_tokens(app_css)
         for theme in ("dark", "light"):
             P, A = themes.get(theme, {}), app_themes.get(theme, {})
@@ -348,7 +348,7 @@ def main():
                else "; ".join("%s page=%s app=%s" % b for b in bad[:3]))
     else:
         # A skip is not a pass. If the app exists but its stylesheet does not, say so.
-        ck("app/src/index.css is present to be checked", False, "not found at %s" % app_css)
+        ck("frontend/src/index.css is present to be checked", False, "not found at %s" % app_css)
 
     print("\n   %d checks, %d failed" % (CHECKS[0], len(FAILS)))
     if FAILS:

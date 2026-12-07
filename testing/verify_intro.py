@@ -50,7 +50,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 AA = os.path.join(ROOT, "AGENTIC-ARBITER")
-DIST = os.path.join(AA, "app", "dist")
+DIST = os.path.join(AA, "frontend", "dist")
 AUDIO_DIR = os.path.join(AA, "demo", "audio")
 CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
@@ -258,7 +258,15 @@ PROBE = r"""
       gateTransitionDuration: gate ? getComputedStyle(gate).transitionDuration : null,
       gateLeaving: gate ? gate.classList.contains('is-leaving') : null,
       gateTitle: txt('#aa-gate-title'),
+      gateExpansion: txt('#aa-gate-expansion'),
       gateSub: txt('.aa-gate-sub'),
+      gateCopyRight: (function(){
+        var el = q('.aa-splash-inner');
+        return el ? Math.round(el.getBoundingClientRect().right) : null; })(),
+      sphereLeft: (function(){
+        var el = q('.aa-splash-globe-canvas');
+        var s = el && el.dataset.aaSphere ? el.dataset.aaSphere.split(',') : [];
+        return s.length ? Number(s[0]) : null; })(),
       hasEnter: !!q('.shiny-cta'),
       enterLabel: (function(){
         var b = q('.shiny-cta'); return b ? (b.textContent || '').trim() : null; })(),
@@ -442,7 +450,7 @@ PROBE = r"""
          splash is pinned dark in both themes and the page follows the reader's theme, so the same
          token could pass in one and fail in the other. With the rows removed there is one surface
          left to measure. */
-      contrast: ['.aa-gate-eyebrow', '.aa-gate-title', '.aa-gate-sub', '.aa-gate-by',
+      contrast: ['.aa-gate-eyebrow', '.aa-gate-title', '.aa-gate-name', '.aa-gate-sub', '.aa-gate-by',
                  '.shiny-cta'].map(contrast).filter(Boolean),
       media: JSON.parse(JSON.stringify(window.__aaMedia || {}))
     };
@@ -731,7 +739,7 @@ def main():
             zfrac = b.count(b"\x00") / float(len(b))
             ck(zfrac < 0.5, "%s is not the silent placeholder it replaced" % n,
                "%.1f%% zero bytes (the placeholder was 96.2%%)" % (100.0 * zfrac))
-    audio_src = io.open(os.path.join(AA, "app", "src", "intro", "audio.ts"),
+    audio_src = io.open(os.path.join(AA, "frontend", "src", "intro", "audio.ts"),
                         encoding="utf-8").read()
     ck("audio/voiceover.mp3" in audio_src and "audio/transition-whoosh.mp3" in audio_src,
        "and the app fetches both through ART, so they resolve at /app/ and at the demo root")
@@ -741,7 +749,7 @@ def main():
        "%s bytes (%.0f KB)" % (format(total, ","), total / 1024.0))
 
     if not os.path.isdir(DIST):
-        print("\n   [skip] no build at AGENTIC-ARBITER/app/dist.")
+        print("\n   [skip] no build at AGENTIC-ARBITER/frontend/dist.")
         return 3
 
     src = io.open(os.path.join(DIST, "index.html"), encoding="utf-8", newline="").read()
@@ -775,11 +783,24 @@ def main():
         s = last(d)
         ck(bool(d) and not d.get("err"), "the probe ran", (d or {}).get("err") or "")
         ck(s.get("gatePresent") is True, "the gate is present")
-        ck((s.get("gateTitle") or "").replace("\u00b7", "-") == "AGENTIC-ARBITER",
+        ck((s.get("gateTitle") or "") == "GAACO",
            "it shows the product name", repr(s.get("gateTitle")))
+        ck((s.get("gateExpansion") or "") == "Grid Aware Ambient Cooling Orchestrator",
+           "and its full name", repr(s.get("gateExpansion")))
         ck(bool(s.get("gateSub")), "one line of subtext", (s.get("gateSub") or "")[:52])
+        ck(s.get("gateCopyRight") is not None and s.get("sphereLeft") is not None
+           and s["gateCopyRight"] < s["sphereLeft"],
+           "the copy column stays left of the Earth", "%s < %s" %
+           (s.get("gateCopyRight"), s.get("sphereLeft")))
+        for size in ((1002, 768), (800, 900)):
+            layout = last(load(port, "", "observe", size=size))
+            copy_right = layout.get("gateCopyRight")
+            sphere_left = layout.get("sphereLeft")
+            ck(copy_right is not None and sphere_left is not None and copy_right < sphere_left,
+               "copy clears the Earth at %s x %s" % size,
+               "%s < %s" % (copy_right, sphere_left))
         ck(s.get("hasEnter") is True, "one entry button, the supplied ShinyButton")
-        ck((s.get("enterLabel") or "") == "Initialize Arbiter",
+        ck((s.get("enterLabel") or "") == "Initialize GAACO",
            "labelled as the brief asks", repr(s.get("enterLabel")))
         ck("open the site map" in (s.get("enterAria") or ""),
            "and its accessible name says where it goes, since the visible label does not",
@@ -799,7 +820,7 @@ def main():
         ck((g.get("w") or 0) >= 240, "and large enough to be the focal point",
            "%s px" % g.get("w"))
 
-        gate_src = io.open(os.path.join(AA, "app", "src", "intro", "IntroGate.tsx"),
+        gate_src = io.open(os.path.join(AA, "frontend", "src", "intro", "IntroGate.tsx"),
                            encoding="utf-8").read()
         ck("aria-modal" in gate_src and "e.key !== 'Tab'" in gate_src,
            "the modal contains Tab, so it cannot hand focus to controls hidden behind it")
@@ -900,9 +921,9 @@ def main():
         # assert an animated VALUE under virtual time. Assert the declaration, the mounted window, and
         # the END STATE"). So: the class carries ONLY the pointer lock, the source shows launch.ts
         # owning the tween, and the gate is gone by the end.
-        lsrc = io.open(os.path.join(AA, "app", "src", "intro", "launch.ts"),
+        lsrc = io.open(os.path.join(AA, "frontend", "src", "intro", "launch.ts"),
                        encoding="utf-8").read()
-        icss = io.open(os.path.join(AA, "app", "src", "intro", "intro.css"),
+        icss = io.open(os.path.join(AA, "frontend", "src", "intro", "intro.css"),
                        encoding="utf-8").read()
         i = icss.index(".aa-gate[role='dialog'].is-leaving {")
         leaving_rule = icss[i:icss.index("}", i)]
@@ -950,7 +971,7 @@ def main():
         ck(played.count("chime.wav") == 0,
            "and no chime fired on the splash, since the rows it accompanied have moved",
            "%d chimes" % played.count("chime.wav"))
-        gsrc = io.open(os.path.join(AA, "app", "src", "intro", "IntroGate.tsx"),
+        gsrc = io.open(os.path.join(AA, "frontend", "src", "intro", "IntroGate.tsx"),
                        encoding="utf-8").read()
         ck("audio.play" not in gsrc and "'pointerdown', kick" not in gsrc,
            "and the gate no longer attempts playback on mount, nor arms an autoplay fallback")
@@ -1042,7 +1063,7 @@ def main():
            "the hero entrance runs the silent map whether or not sound is on, because the narration "
            "now finishes before it starts",
            "%s ms with audio vs %s ms silent" % (audio_ms, ms))
-        lay_src = io.open(os.path.join(AA, "app", "src", "intro", "IntroLayer.tsx"),
+        lay_src = io.open(os.path.join(AA, "frontend", "src", "intro", "IntroLayer.tsx"),
                           encoding="utf-8").read()
         # ⚠ THE CALL GAINED A THIRD ARGUMENT ON 2026-08-30, so an exact-string match on the two-argument
         # form now fails against code that is correct. The point of the check is that `false` is
@@ -1053,7 +1074,7 @@ def main():
                       if "playHeroEntrance(false, 'full'" in ln), "")
         ck("playHeroEntrance(false, 'full'" in lay_src,
            "and IntroLayer asks for it explicitly at the call site", _call)
-        tl_src = io.open(os.path.join(AA, "app", "src", "intro", "timeline.ts"),
+        tl_src = io.open(os.path.join(AA, "frontend", "src", "intro", "timeline.ts"),
                          encoding="utf-8").read()
         ck("VOICE.nameEndsS" in tl_src and "VOICE.poweredStartsS" in tl_src,
            "every audio beat is derived from the measured file, not typed as a constant")
@@ -1092,8 +1113,8 @@ def main():
         ck(post.get("splitWrappers") == 0 and post.get("maskDivs") == 0,
            "SplitText's wrappers are reverted, so the shipped DOM is what a reader gets",
            "%s line wrappers, %s masks" % (post.get("splitWrappers"), post.get("maskDivs")))
-        ck("text-ink-2" in (post.get("headlineHTML") or ""),
-           "and the headline's original markup is restored, span and all",
+        ck((post.get("headlineHTML") or "").strip() == "GAACO",
+           "and the headline's original GAACO markup is restored",
            repr((post.get("headlineHTML") or "")[:60]))
 
         # MOTION OFF AND REDUCED MOTION MUST LEAVE THE HERO ALONE ENTIRELY.
@@ -1385,7 +1406,7 @@ def main():
            (d or {}).get("err") or "")
         ck(s.get("gatePresent") is True,
            "the splash still renders, so a throw in the globe did not take the tree down")
-        ck(s.get("hasEnter") is True and (s.get("enterLabel") or "") == "Initialize Arbiter",
+        ck(s.get("hasEnter") is True and (s.get("enterLabel") or "") == "Initialize GAACO",
            "its call to action is there and readable", repr(s.get("enterLabel")))
         ck(bool(s.get("gateTitle")), "and the wordmark", repr(s.get("gateTitle")))
         # The globe's canvas element still exists; what is absent is anything drawn into it. That is
@@ -1401,11 +1422,11 @@ def main():
         ck(s2.get("configureFound") is True,
            "and with the intro off as well, the product itself is reachable")
 
-        src_b = io.open(os.path.join(AA, "app", "src", "components", "IntroBoundary.tsx"),
+        src_b = io.open(os.path.join(AA, "frontend", "src", "components", "IntroBoundary.tsx"),
                         encoding="utf-8").read()
         ck("getDerivedStateFromError" in src_b and "componentDidCatch" in src_b,
            "an error boundary wraps the motion layer, as the belt to that brace")
-        appsrc = io.open(os.path.join(AA, "app", "src", "App.tsx"), encoding="utf-8").read()
+        appsrc = io.open(os.path.join(AA, "frontend", "src", "App.tsx"), encoding="utf-8").read()
         ck("<IntroBoundary>" in appsrc and "<IntroLayer />" in appsrc,
            "and App.tsx actually wraps IntroLayer in it rather than only importing it")
 
@@ -1429,12 +1450,12 @@ def main():
                "no .aa-stagerow, .aa-stagerows or .aa-splash-widget anywhere %s" % label,
                "%s found" % s.get("stageRowsAnywhere"))
 
-        src = io.open(os.path.join(AA, "app", "src", "App.tsx"), encoding="utf-8").read()
+        src = io.open(os.path.join(AA, "frontend", "src", "App.tsx"), encoding="utf-8").read()
         ck("<StageRows />" not in src, "App.tsx does not render the section")
         ck("from './components/StageRows'" not in src,
            "and does not import it, so it is tree-shaken out of the bundle rather than shipped dead")
         for f in ("StageRows.tsx", "stagerows.css"):
-            ck(os.path.isfile(os.path.join(AA, "app", "src", "components", f)),
+            ck(os.path.isfile(os.path.join(AA, "frontend", "src", "components", f)),
                "%s is still on disk, per the instruction not to delete the wiring" % f)
 
     finally:

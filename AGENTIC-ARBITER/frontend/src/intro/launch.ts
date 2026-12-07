@@ -1,5 +1,5 @@
 /**
- * THE LAUNCH SEQUENCE. What "Initialize Arbiter" starts.
+ * THE LAUNCH SEQUENCE. What "Initialize GAACO" starts.
  *
  * A timed cinematic hold: the screen does not change on the click. It stays on the globe while the
  * voiceover plays over a slow camera push-in, holds a beat after the voice, then crosses over to the
@@ -145,7 +145,7 @@ export function playLaunch(opts: LaunchOpts): LaunchHandle {
      pointerdown was dispatched before this listener existed.
 
      🔴 BUT IT COULD RECEIVE THE SECOND ONE, AND AN IMPATIENT READER SILENCED THEIR OWN INTRO WITH IT.
-     Nothing visible happens for the first moment after Initialize Arbiter is pressed, so a reader who
+     Nothing visible happens for the first moment after Initialize GAACO is pressed, so a reader who
      is not sure the click registered presses again. That second pointerdown landed on this listener
      and skipped the sequence: MEASURED on the deployed origin, a real second click at +1.5 s cut the
      run from 6,927 ms to 2,060 ms and the transition whoosh, whose turn does not come until +5.9 s,

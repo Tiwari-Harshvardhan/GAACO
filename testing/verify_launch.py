@@ -1,4 +1,4 @@
-"""VERIFY_LAUNCH -- the timed cinematic that "Initialize Arbiter" starts.
+"""VERIFY_LAUNCH -- the timed cinematic that "Initialize GAACO" starts.
 
 Six scenarios, all named by the user's brief, plus the kill switch:
 
@@ -19,7 +19,7 @@ watchdog, and every cue attached to a timeline label is simply never reached.
 So this file removes the budget and lets `serve_app.py --hold N` give the page N real seconds. That is
 slow, deliberately: these are the assertions that cannot be made any other way.
 
-⚠ IT COSTS NOTHING. No API calls, no writes outside `app/dist`, and it skips cleanly with exit 3 if
+⚠ IT COSTS NOTHING. No API calls, no writes outside `frontend/dist`, and it skips cleanly with exit 3 if
 there is no build or no browser.
 """
 import io
@@ -37,7 +37,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 AA = os.path.join(ROOT, "AGENTIC-ARBITER")
-DIST = os.path.join(AA, "app", "dist")
+DIST = os.path.join(AA, "frontend", "dist")
 FACILITY = "metro_ashburn"
 
 CHECKS = [0]
@@ -400,13 +400,13 @@ def files(d, ev="play"):
 
 def main():
     print("=" * 78)
-    print("   THE LAUNCH SEQUENCE: the timed cinematic behind Initialize Arbiter")
+    print("   THE LAUNCH SEQUENCE: the timed cinematic behind Initialize GAACO")
     print("=" * 78)
     if not CH:
         print("\n   [skip] no Chrome found.")
         return 3
     if not os.path.isdir(DIST):
-        print("\n   [skip] no build at AGENTIC-ARBITER/app/dist.")
+        print("\n   [skip] no build at AGENTIC-ARBITER/frontend/dist.")
         return 3
 
     src = io.open(os.path.join(DIST, "index.html"), encoding="utf-8", newline="").read()
@@ -416,7 +416,7 @@ def main():
     # 15 real seconds: the longest scenario samples at 10.5 s and the probe starts 2.2 s in.
     srv, port = serve(15)
     try:
-        lsrc = io.open(os.path.join(AA, "app", "src", "intro", "launch.ts"),
+        lsrc = io.open(os.path.join(AA, "frontend", "src", "intro", "launch.ts"),
                        encoding="utf-8").read()
 
         # ---------------------------------------------------------------- 0. the two markers agree
@@ -428,9 +428,9 @@ def main():
         # result was a gate that came back and a `playVoice()` that returned 0 on its first line.
         # The key name is necessarily typed twice, because a pre-paint script cannot import from the
         # bundle, so the two strings are compared here rather than trusted.
-        asrc = io.open(os.path.join(AA, "app", "src", "intro", "audio.ts"),
+        asrc = io.open(os.path.join(AA, "frontend", "src", "intro", "audio.ts"),
                        encoding="utf-8").read()
-        hsrc = io.open(os.path.join(AA, "app", "index.html"), encoding="utf-8").read()
+        hsrc = io.open(os.path.join(AA, "frontend", "index.html"), encoding="utf-8").read()
         m = re.search(r"const PLAYED_KEY = '([^']+)'", asrc)
         key = m.group(1) if m else None
         ck(bool(key), "audio.ts declares a PLAYED_KEY", str(key))
@@ -456,7 +456,7 @@ def main():
         ck(t200.get("ctaCommitted") is True and t200.get("ctaDisabled") is True,
            "the button is visibly committed and refuses further clicks",
            "label %r" % t200.get("ctaText"))
-        ck((t200.get("ctaText") or "") != "Initialize Arbiter",
+        ck((t200.get("ctaText") or "") != "Initialize GAACO",
            "and its label has collapsed, so the click is unmistakably acknowledged",
            repr(t200.get("ctaText")))
 

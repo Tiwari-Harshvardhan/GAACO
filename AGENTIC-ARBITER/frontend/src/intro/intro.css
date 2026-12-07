@@ -108,6 +108,16 @@
 
 .aa-gate[role='dialog'] .aa-gate-dot { color: var(--fg-bright) !important; }
 
+.aa-gate[role='dialog'] .aa-gate-name {
+  margin: 6px 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.55vw, 18px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary) !important;
+}
+
 /* 🔴 THE EYEBROW NEEDED DARKENING IN THE LIGHT THEME, AND ONLY THERE. MEASURED: --fg-bright is
    #14a1e0 in dark, 6.83:1 on the near-black page; in light it is #0d7fb4, which is 4.27:1 on
    #fafafa at 10.5px and fails. One token, one rule, one theme passing and one failing, which is
@@ -742,7 +752,7 @@ body[data-aa-intro] .aa-thermal-b {
        --page #09090b   --text-primary #fafafa   --text-secondary #a1a1aa   --fg-bright #14a1e0
        --fg-ink #071018 (cinematic.css, "near-black navy, the shell floor")
    ⚠ These are LOCAL declarations on one component, not root tokens. `verify_palette.py` compares
-   the root declarations in `demo/index.html` against `app/src/index.css` and never reads this file,
+   the root declarations in `demo/index.html` against `frontend/src/index.css` and never reads this file,
    so no canonical value is changed and no new one is published. The measured contrast on the new
    floor is asserted by `verify_intro.py` section 13, in both palettes.
    --------------------------------------------------------------------------------------------- */
@@ -888,28 +898,23 @@ body[data-aa-intro] .aa-splash::after {
       color-mix(in srgb, var(--aa-hero-floor) 55%, transparent), transparent 72%);
 }
 
-/* ---- THE TYPE MOVES LEFT, on wide screens only.
-   ⚠ THIS IS A JUDGEMENT CALL AND IT IS FLAGGED AS ONE. The brief specifies the globe's framing and
-   the hero's contents; it does not ask for the column to move. But a 720 px column centred in the
-   viewport now sits across the globe's face, which is neither the reference's composition nor
-   legible, so the framing change forces this one. It is one media query and reverting it is
-   deleting this block.
-   Below 1024px the column re-centres and the globe drops behind it, because there is not enough
-   width for two columns and the words win. */
-@media (min-width: 1024px) {
+/* Keep the copy inside the globe's clear left margin at every desktop/tablet width. HeatGlobe
+   reserves at least 42% of the viewport for the sphere's left limb, including its launch push-in;
+   this column uses at most 40%, leaving a small, consistent gap. */
+@media (min-width: 768px) {
   body[data-aa-intro] .aa-gate[role='dialog'].aa-splash {
     place-items: center start;
-    padding-left: clamp(30px, 5.5vw, 104px);
+    padding-left: clamp(24px, 4vw, 80px);
     padding-right: 24px;
   }
   body[data-aa-intro] .aa-splash .aa-splash-inner {
-    width: min(560px, 100%);
+    width: min(560px, 36vw);
     text-align: left;
   }
   body[data-aa-intro] .aa-gate[role='dialog'].aa-splash .aa-gate-sub {
     margin-left: 0;
     margin-right: 0;
-    max-width: 44ch;
+    max-width: 40ch;
   }
   body[data-aa-intro] .aa-splash .aa-gate-actions {
     justify-content: flex-start;

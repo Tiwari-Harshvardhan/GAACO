@@ -3,10 +3,10 @@
 
 🔴 WHY THIS EXISTS, AND THE MISTAKE IT PREVENTS. The deployed site serves
 AGENTIC-ARBITER/demo/app/, which is the BUILT bundle and is committed. The source is
-AGENTIC-ARBITER/app/, and app/dist/ is gitignored. The Dockerfile installs Python dependencies and
+AGENTIC-ARBITER/frontend/, and frontend/dist/ is gitignored. The Dockerfile installs Python dependencies and
 nothing else: it does not run npm, so it cannot build the app.
 
-Which means editing app/src, committing and pushing changes NOTHING a visitor sees. Render rebuilds
+Which means editing frontend/src, committing and pushing changes NOTHING a visitor sees. Render rebuilds
 faithfully, deploys the same pre-built bundle it had before, reports success, and the change is
 invisible. That is the worst kind of failure: everything green, nothing different.
 
@@ -33,7 +33,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP = os.path.join(ROOT, "AGENTIC-ARBITER", "app")
+APP = os.path.join(ROOT, "AGENTIC-ARBITER", "frontend")
 DIST = os.path.join(APP, "dist")
 SHIP = os.path.join(ROOT, "AGENTIC-ARBITER", "demo", "app")
 STAMP = os.path.join(SHIP, "_source.json")
@@ -90,7 +90,7 @@ def main():
     npx = shutil.which("npx") or shutil.which("npx.cmd")
     if not npx:
         raise SystemExit("!! npx not found on PATH. Install Node, then run npm ci in "
-                         "AGENTIC-ARBITER/app.")
+                         "AGENTIC-ARBITER/frontend.")
     r = subprocess.run([npx, "vite", "build"], cwd=APP, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     if r.returncode != 0:
